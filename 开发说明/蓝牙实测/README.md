@@ -1,6 +1,6 @@
 # 无人值守蓝牙实测
 
-[下载两次实验结果](https://github.com/hga-jscs/nearview-bluetooth/releases/download/v0.9.3/nearview-experiments.zip) · [自行运行与复核](../无人值守实验.md) · [项目首页](../../README.md)
+[下载两次实验结果](https://github.com/harleyhhl666/nearview-bluetooth/releases/download/v0.9.3/nearview-experiments.zip) · [自行运行与复核](../无人值守实验.md) · [项目首页](../../README.md)
 
 解压后，分别打开短版或标准版下的 `实验摘要.html`，图片与数据链接在本地即可访问。每个批次都保留图表和脱敏后的分析表。公开包不含原始设备日志。要从逐包原始事件独立复算，请使用自己的联测批次。
 

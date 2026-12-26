@@ -4,8 +4,9 @@ if($EnhancedSpeech){$Speech=$true}
 $ErrorActionPreference='Stop'
 $env:PYTHONUTF8='1'
 $env:PYTHONDONTWRITEBYTECODE='1'
-Set-Location -LiteralPath $PSScriptRoot
-$envDir=Join-Path $PSScriptRoot '.venv'
+$root=Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $root
+$envDir=Join-Path $root '.venv'
 $python=Join-Path $envDir 'Scripts\python.exe'
 $useUv=Get-Command -Name uv.exe -CommandType Application -ErrorAction SilentlyContinue
 function Invoke-Checked {
@@ -24,8 +25,8 @@ if(!(Test-Path -LiteralPath $python)){
     }else{throw '请先安装 Python 3.11 x64（含 Tk）或 uv。'}
 }
 Invoke-Checked $python @('-c','import sys; assert sys.version_info[:2]==(3,11) and sys.maxsize>2**32')
-$requirements=if($Local){'本地推理依赖.txt'}else{'requirements.txt'}
-$packages=@('-r',$requirements,'-c','开发说明\依赖版本.txt')
+$requirements=if($Local){'配置\本地推理依赖.txt'}else{'配置\requirements.txt'}
+$packages=@('-r',$requirements,'-c','配置\依赖版本.txt')
 if($Speech -and !$Local){$packages+='vosk==0.3.45'}
 if($EnhancedSpeech){$packages+='sherpa-onnx==2.0.4'}
 if($useUv){

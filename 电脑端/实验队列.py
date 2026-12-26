@@ -12,7 +12,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from 实验.实验计划 import MAIN, EXTRA, ACTIONS, COUNTS, ROOT, check, schedule, fingerprint, expected, read
+from 实验.实验计划 import MAIN, EXTRA, ACTIONS, COUNTS, ROOT, PLANS, check, schedule, fingerprint, expected, read
 from 实验.核对结果 import validate_assets
 from .压缩实验 import verify as verify_compression
 
@@ -116,8 +116,8 @@ class Queue:
         for sub in ("derived","figures"):
             (self.dir/sub).mkdir()
         for name in (MAIN,EXTRA):
-            if (ROOT/name).exists():
-                shutil.copyfile(ROOT/name,self.raw/name)
+            if (PLANS/name).exists():
+                shutil.copyfile(PLANS/name,self.raw/name)
         self.initial={}
         for suffix in (".csv","-混合.csv","-多帧.jsonl","-朗读.jsonl","-对时.jsonl","-手机.jsonl","-电脑.jsonl"):
             p=self.path(suffix)

@@ -2,7 +2,7 @@
 import json
 from types import SimpleNamespace
 import pytest
-from 实验.实验计划 import MAIN, EXTRA, ROOT, read, write, fingerprint, validate_assets, schedule, ACTIONS
+from 实验.实验计划 import MAIN, EXTRA, PLANS, read, write, fingerprint, validate_assets, schedule, ACTIONS
 from 实验.队列分析 import analyze, read_run
 from 实验.队列统计 import scheduling, WAIT, FIRST, GAP, questions
 from 电脑端 import 实验队列
@@ -38,9 +38,9 @@ def test_plans(tier,count,assets):
 
 
 def test_changed_input_and_reused_plan(tmp_path,assets):
-    rows=read(ROOT/MAIN)
+    rows=read(PLANS/MAIN)
     write(tmp_path/MAIN,rows)
-    extra=read(ROOT/EXTRA)
+    extra=read(PLANS/EXTRA)
     extra[0]["PCM_SHA256"]="0"*64
     write(tmp_path/EXTRA,extra)
     with pytest.raises(ValueError):schedule(options(assets,voice=True),assets,tmp_path)

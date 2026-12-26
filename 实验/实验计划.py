@@ -6,6 +6,8 @@ import hashlib
 import math
 from .核对结果 import read, check, ROOT, ASSETS, validate_assets
 
+# 发布排期放在配置目录，复核旧批次时由调用方显式指定 raw 目录。
+PLANS = ROOT / "配置"
 MAIN = "近景助手_实验排期与批次登记.csv"
 EXTRA = "近景助手_语音与下行记录.csv"
 LEVEL = {"short":16, "standard":40, "full":41, "extra":0}
@@ -31,7 +33,7 @@ def fingerprint(assets):
     return hashlib.sha256(value.encode("ascii")).hexdigest()
 
 
-def schedule(options, assets, root=ROOT):
+def schedule(options, assets, root=PLANS):
     tier=options["tier"]
     check(tier in LEVEL and all(type(options[k])==bool for k in ("role","voice")), "实验选项无效")
     check(type(options["minutes"])==int and 0<=options["minutes"]<=1440, "时间预算无效")
